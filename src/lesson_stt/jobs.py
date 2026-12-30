@@ -324,7 +324,10 @@ class Jobs:
         found = None
         for f in self.audio_dir.iterdir():
             if not f.name.startswith(video_id + "."):
-                f.unlink()
+                try:
+                    f.unlink()
+                except PermissionError:
+                    pass  # Windows keeps a file while it is being played; it goes the next time
             elif _finished(f, video_id):
                 found = f
         return found or self.download(video_id, self.audio_dir, self._check_stop)

@@ -2,6 +2,7 @@ import re
 from datetime import date
 
 from .store import Lesson, Line, Section
+from .system import WINDOWS
 
 PARAGRAPH = 5  # lines
 STEP = 10 * 60  # seconds between headings when the lesson has no topics yet
@@ -55,10 +56,17 @@ def _field(name: str, value: str) -> str:
     return f'{name}: "{value}"\n'
 
 
+DEVICE = re.compile(r"con|prn|aux|nul|com\d|lpt\d", re.I)
+
+
 def md_name(title: str, video_id: str) -> str:
     """A file name that [[links]] can hold. Names beginning with . or _ would be skipped as hidden."""
     name = " ".join(re.sub(r'[\\/:*?"<>|#^\[\]\x00-\x1f]', " ", title).split()).lstrip("._ ")
     name = name.encode()[:200].decode(errors="ignore").strip()  # a file name holds 255 bytes, and Korean takes 3 a letter
+    if WINDOWS:  # it drops dots at the end, and keeps some names for devices
+        name = name.rstrip(". ")
+        if DEVICE.fullmatch(name.split(".")[0].strip()):
+            name = f"{name} {video_id}"
     return f"{name or video_id}.md"
 
 

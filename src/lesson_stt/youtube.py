@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 import yt_dlp
 from yt_dlp.networking.exceptions import RequestError
 
+from .system import HIDDEN
 from .types import LessonError, Playlist, Segment, VideoInfo
 
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
@@ -110,7 +111,7 @@ def playlist_from_ytdlp(raw: dict) -> Playlist:
 
 def _node_version(path: str) -> list[int]:
     try:
-        result = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=10)
+        result = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=10, **HIDDEN)
     except (OSError, subprocess.TimeoutExpired):
         return []
     return [int(n) for n in re.findall(r"\d+", result.stdout)]

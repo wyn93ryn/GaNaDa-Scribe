@@ -1,3 +1,4 @@
+import sys
 import pytest
 
 from lesson_stt import youtube
@@ -113,9 +114,12 @@ def test_audio_download_can_be_stopped(monkeypatch, tmp_path):
         youtube.download_audio("abcdefghijk", tmp_path, check)
 
 
+unix = pytest.mark.skipif(sys.platform == "win32", reason="the stand-in is a shell script")
+
+
 def fake_node(path, version):
     path.parent.mkdir(parents=True)
-    path.write_text(f"#!/bin/sh\necho {version}\n")
+    path.write_text(f"#!/bin/sh\necho {version}\n", encoding="utf-8")
     path.chmod(0o755)
     return str(path)
 
@@ -135,6 +139,7 @@ def test_no_node(nodes):
     assert youtube.node_options() == {}
 
 
+@unix
 def test_newest_node_is_used(nodes):
     on_path, home = nodes
     on_path.append(fake_node(home / "usr/node", "v18.19.1"))
@@ -143,6 +148,7 @@ def test_newest_node_is_used(nodes):
     assert youtube.node_options() == {"path": newest}
 
 
+@unix
 def test_node_on_the_path_is_used_when_newest(nodes):
     on_path, home = nodes
     on_path.append(fake_node(home / "usr/node", "v24.0.0"))

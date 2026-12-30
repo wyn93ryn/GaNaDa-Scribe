@@ -1,5 +1,6 @@
 import json
 import sqlite3
+import sys
 import threading
 
 import pytest
@@ -113,21 +114,26 @@ def test_terms_are_clean_and_limited(store):
     assert out[:2] == ["전이학습", "a b"] and len(out) == assistant.MAX_TERMS
 
 
+unix = pytest.mark.skipif(sys.platform == "win32", reason="the stand-in is a shell script")
+
+
 def fake_claude(tmp_path, monkeypatch, script):
     f = tmp_path / "claude"
-    f.write_text("#!/bin/sh\n" + script)
+    f.write_text("#!/bin/sh\n" + script, encoding="utf-8")
     f.chmod(0o755)
     monkeypatch.setattr(assistant, "_claude", lambda: str(f))
 
 
+@unix
 def test_ask_sends_data_on_stdin_with_only_web_search(tmp_path, monkeypatch):
     log = tmp_path / "log"
     fake_claude(tmp_path, monkeypatch, f"""printf '%s\\n' "$@" > {log}; cat >> {log}; sleep 0.5; echo '{{"structured_output": {{"terms": []}}}}'""")
     assert ask("Do.", {"lesson": "딥러닝"}, {}) == {"terms": []}
-    said = log.read_text()
+    said = log.read_text(encoding="utf-8")
     assert "--tools\nWebSearch\n" in said and "--safe-mode" in said and said.endswith(json.dumps({"lesson": "딥러닝"}, ensure_ascii=False))
 
 
+@unix
 @pytest.mark.parametrize("script,message", [
     ("""echo '{"is_error": true, "result": "Please log in"}'; exit 1""", "Please log in"),
     ("echo oops", "couldn't answer"), ("exit 1", "couldn't answer"), ("exec sleep 30", "too long")])
@@ -140,8 +146,16 @@ def test_ask_explains_failures(tmp_path, monkeypatch, script, message):
 
 def test_missing_claude(tmp_path, monkeypatch):
     monkeypatch.setenv("PATH", "")
-    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setattr(assistant.Path, "home", lambda: tmp_path)
     with pytest.raises(LessonError, match="isn't installed"):
+        ask("Do.", {}, {})
+
+
+def test_claude_from_npm_is_not_used_on_windows(tmp_path, monkeypatch):
+    """Its claude.cmd runs through cmd.exe, which breaks the quotes in a question."""
+    monkeypatch.setattr(assistant, "WINDOWS", True)
+    monkeypatch.setattr(assistant.shutil, "which", lambda name, path=None: "claude.cmd" if name == "claude" else None)
+    with pytest.raises(LessonError, match="npm"):
         ask("Do.", {}, {})
 
 

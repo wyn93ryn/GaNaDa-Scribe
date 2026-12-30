@@ -1,7 +1,6 @@
 """The local web app."""
 import asyncio
 import logging
-import os
 import sys
 import threading
 from contextlib import asynccontextmanager
@@ -28,6 +27,7 @@ from .jobs import CaptionLoader, Jobs
 from .notes import Notes
 from .polish import Polisher
 from .store import Lesson, Store
+from .system import add_tool_folders, data_folder, give_output
 from .transcriber import MODELS
 from .types import LessonError
 from .window import Pages, keep_awake, notify, open_window, quit_when_closed
@@ -476,12 +476,14 @@ def _already_running() -> bool:
 
 
 def main() -> None:
+    give_output()
+    add_tool_folders()
     logging.basicConfig(level=logging.WARNING)
     desktop = "--app" in sys.argv  # started from the app menu, so there is no terminal
     if _already_running():
         open_window(URL)
         return
-    home = Path(os.environ.get("LESSON_STT_HOME") or Path.home() / ".local/share/korean-lesson-stt")
+    home = data_folder()
     store = Store(home / "lessons.db")
     jobs, loader = Jobs(store, home / "audio"), CaptionLoader(store)
     pages, notes = Pages(), Notes(store)

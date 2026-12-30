@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .system import HIDDEN
 from .types import LessonError, Segment
 
 # Name and seconds of work per second of audio, measured in docs/benchmark.md.
@@ -22,7 +23,7 @@ Recognize = Callable[[np.ndarray], Iterable[Segment]]
 def load_audio(path: Path, start: float, length: float) -> np.ndarray:
     result = subprocess.run(
         ["ffmpeg", "-nostdin", "-v", "error", "-ss", str(start), "-t", str(length), "-i", str(path),
-         "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"], capture_output=True)
+         "-ac", "1", "-ar", str(RATE), "-f", "s16le", "-"], capture_output=True, **HIDDEN)
     if result.returncode:
         raise LessonError("audio", "The lesson's audio couldn't be read. Press Resume to try again.")
     return np.frombuffer(result.stdout, np.int16).astype(np.float32) / 32768
@@ -59,7 +60,7 @@ def download(script: str, args: list[str], check: Callable[[], None]) -> None:
     It runs in its own process because the download library can't be interrupted.
     """
     process = subprocess.Popen([sys.executable, "-c", script, *args], stdin=subprocess.DEVNULL,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **HIDDEN)
     try:
         while True:
             check()

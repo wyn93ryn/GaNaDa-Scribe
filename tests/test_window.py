@@ -1,5 +1,6 @@
 import asyncio
 import subprocess
+import sys
 import threading
 
 import pytest
@@ -65,7 +66,7 @@ def test_recognition_finishes_before_quitting(notices):
 
 def test_opens_its_own_window_in_chrome(monkeypatch):
     started = []
-    monkeypatch.setattr(window.shutil, "which", lambda name: "/bin/chromium" if name == "chromium" else None)
+    monkeypatch.setattr(window.system, "browser", lambda: "/bin/chromium")
     monkeypatch.setattr(subprocess, "Popen", lambda command, **k: started.append(command))
     open_window("http://localhost:1")
     assert started == [["/bin/chromium", "--app=http://localhost:1"]]
@@ -73,7 +74,7 @@ def test_opens_its_own_window_in_chrome(monkeypatch):
 
 def test_other_browsers_open_a_tab(monkeypatch):
     opened = []
-    monkeypatch.setattr(window.shutil, "which", lambda name: None)
+    monkeypatch.setattr(window.system, "browser", lambda: None)
     monkeypatch.setattr(window.webbrowser, "open", opened.append)
     open_window("http://localhost:1")
     assert opened == ["http://localhost:1"]
@@ -102,7 +103,7 @@ def wait_for(true):
 
 def test_keeps_the_computer_awake_only_while_working(monkeypatch):
     jobs = Jobs()
-    started = keep(monkeypatch, jobs, ("cat",))
+    started = keep(monkeypatch, jobs, (sys.executable, "-c", "import sys; sys.stdin.read()"))
     threading.Event().wait(0.1)
     assert started == []
     jobs.working = True
@@ -118,7 +119,7 @@ def test_keeps_the_computer_awake_only_while_working(monkeypatch):
 
 
 def test_a_keep_awake_request_that_fails_is_not_repeated(monkeypatch):
-    started = keep(monkeypatch, Jobs(busy=True), ("false",))
+    started = keep(monkeypatch, Jobs(busy=True), (sys.executable, "-c", "raise SystemExit(1)"))
     assert wait_for(lambda: started and started[0].poll() is not None)
     threading.Event().wait(0.1)
     assert len(started) == 1

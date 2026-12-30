@@ -1,0 +1,61 @@
+name: Tests
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  LESSON_STT_HOME: ${{ github.workspace }}/../lessons
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+      - name: Tools (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -qy ffmpeg fonts-nanum
+      - name: Tools (Mac)
+        if: runner.os == 'macOS'
+        run: brew install --quiet ffmpeg
+      - name: Tools and a Korean font (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          choco install ffmpeg --no-progress -y
+          curl.exe -sfLo "$env:TEMP\NanumGothic.ttf" https://github.com/google/fonts/raw/main/ofl/nanumgothic/NanumGothic-Regular.ttf
+          Copy-Item "$env:TEMP\NanumGothic.ttf" C:\Windows\Fonts
+          Set-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts' 'NanumGothic (TrueType)' NanumGothic.ttf
+      - run: uv sync --locked
+      - run: uv run --no-sync pytest -q -rs
+      - name: Install (Ubuntu)
+        if: runner.os == 'Linux'
+        run: scripts/install-desktop.sh
+      - name: Install (Mac)
+        if: runner.os == 'macOS'
+        run: scripts/install-mac.sh && plutil -lint ~/Applications/GaNaDa-Scribe.app/Contents/Info.plist
+      - name: Install (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File scripts\install-windows.ps1
+      - name: Try the installed app
+        run: uv run --no-sync python scripts/try-installed.py
+      - name: Uninstall
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            Linux) scripts/install-desktop.sh --uninstall ;;
+            macOS) scripts/install-mac.sh --uninstall; test ! -e ~/Applications/GaNaDa-Scribe.app ;;
+            Windows) powershell -ExecutionPolicy Bypass -File scripts/install-windows.ps1 -Uninstall ;;
+          esac
+          test -e "$LESSON_STT_HOME/lessons.db"

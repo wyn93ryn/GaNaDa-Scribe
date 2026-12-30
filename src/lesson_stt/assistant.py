@@ -14,6 +14,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from .store import Fix, Line, Store
+from .system import HIDDEN, WINDOWS
 from .types import LessonError
 
 log = logging.getLogger(__name__)
@@ -50,7 +51,12 @@ FIXES_SCHEMA = _object(fixes={"type": "array", "items": _object(
 
 def _claude() -> str:
     # Apps started from the app menu may not have ~/.local/bin on the path.
-    path = shutil.which("claude") or shutil.which("claude", path=str(Path.home() / ".local/bin"))
+    # On Windows, npm's claude.cmd would pass the question through cmd.exe, which breaks its quotes.
+    name = "claude.exe" if WINDOWS else "claude"
+    path = shutil.which(name) or shutil.which(name, path=str(Path.home() / ".local/bin"))
+    if not path and WINDOWS and shutil.which("claude"):
+        raise LessonError("no_claude", "Claude Code was installed with npm, which doesn't work here. "
+                          "Use the installer for Windows from https://claude.com/claude-code")
     if not path:
         raise LessonError("no_claude", "This needs Claude Code, which isn't installed. See https://claude.com/claude-code")
     return path
@@ -63,9 +69,9 @@ def ask(instructions: str, data: dict, schema: dict, check: Callable[[], None] =
                *(["--allowedTools", tools] if tools else []), "--permission-mode", "dontAsk", "--no-session-persistence",
                "--model", model, "--output-format", "json", "--json-schema", json.dumps(schema),
                "--system-prompt", instructions]
-    with tempfile.TemporaryDirectory() as empty:  # so it finds no project files
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as empty:  # so it finds no project files
         process = subprocess.Popen(command, cwd=empty, encoding="utf-8", stdin=subprocess.PIPE,
-                                   stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                                   stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, **HIDDEN)
         try:
             deadline = time.monotonic() + TIMEOUT
             text: str | None = json.dumps(data, ensure_ascii=False)

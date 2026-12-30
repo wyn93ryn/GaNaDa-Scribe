@@ -91,7 +91,7 @@ def add(client, url=LINK):
 
 
 def test_about(client):
-    project = tomllib.loads((Path(__file__).parent.parent / "pyproject.toml").read_text())["project"]
+    project = tomllib.loads((Path(__file__).parent.parent / "pyproject.toml").read_text(encoding="utf-8"))["project"]
     assert client.get("/api/about").json() == {"version": project["version"]}
     page = client.get("/").text
     assert 'href="https://github.com/wyn93ryn/GaNaDa-Scribe"' in page and 'src="repo-qr.svg"' in page

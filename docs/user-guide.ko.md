@@ -1,6 +1,6 @@
 # GaNaDa-Scribe 사용 설명서
 
-GaNaDa-Scribe는 유튜브 한국어 강의를 글로 바꿔 주는 Ubuntu용 앱입니다. 먼저 유튜브의 한국어 자막을 불러오고, 자막이 없거나 부정확한 부분은 내 컴퓨터에서 음성을 다시 인식합니다. 결과는 읽고, 고치고, 검색하고, 마크다운 노트로 저장할 수 있습니다.
+GaNaDa-Scribe는 유튜브 한국어 강의를 글로 바꿔 주는 앱입니다. Ubuntu, Mac, Windows에서 쓸 수 있습니다. 먼저 유튜브의 한국어 자막을 불러오고, 자막이 없거나 부정확한 부분은 내 컴퓨터에서 음성을 다시 인식합니다. 결과는 읽고, 고치고, 검색하고, 마크다운 노트로 저장할 수 있습니다.
 
 앱 화면은 영어로 되어 있어서, 이 설명서에서는 버튼 이름을 **Recognize**처럼 화면에 보이는 그대로 적었습니다.
 
@@ -22,26 +22,46 @@ GaNaDa-Scribe는 유튜브 한국어 강의를 글로 바꿔 주는 Ubuntu용 �
 
 ## 1. 설치하기
 
-먼저 다음 프로그램이 필요합니다.
+| 시스템 | 필요한 버전 |
+|---|---|
+| Ubuntu | GNOME을 쓰는 데스크톱 |
+| Mac | Apple 칩(M1 이상), macOS 14 이상. 인텔 Mac에서는 쓸 수 없습니다. |
+| Windows | 64비트 Windows 10 또는 11 |
 
-- [uv](https://docs.astral.sh/uv/)
-- `ffmpeg`: 터미널에서 `sudo apt install ffmpeg`
-- Node.js
-- (선택) [Claude Code](https://claude.com/claude-code): [Claude 기능](#7-claude로-다듬기)을 쓸 때만 필요하며, 로그인되어 있어야 합니다.
+### 필요한 프로그램
 
-프로젝트 폴더에서 다음을 실행합니다.
+[uv](https://docs.astral.sh/uv/), `ffmpeg`, Node.js가 필요합니다.
+
+- **Ubuntu:** `sudo apt install ffmpeg`를 실행하고, uv와 Node.js는 각 홈페이지의 안내대로 설치합니다.
+- **Mac:** [Homebrew](https://brew.sh)를 설치한 뒤 `brew install uv ffmpeg node`를 실행합니다.
+- **Windows:** PowerShell에서 `winget install astral-sh.uv Gyan.FFmpeg OpenJS.NodeJS.LTS`를 실행한 뒤 **PowerShell을 새로 엽니다.**
+- (선택) [Claude Code](https://claude.com/claude-code): [Claude 기능](#7-claude로-다듬기)을 쓸 때만 필요하며, 로그인되어 있어야 합니다. Windows에서는 npm이 아니라 전용 설치 프로그램으로 설치하세요.
+
+### 앱 설치
+
+프로젝트 폴더에서 내 시스템에 맞는 명령을 실행합니다.
+
+Ubuntu:
 
 ```sh
 scripts/install-desktop.sh
 ```
 
-앱 메뉴에 **GaNaDa-Scribe**가 생깁니다. 업데이트할 때도 이 폴더가 필요하므로 지우지 마세요. 코드가 바뀌면 앱을 닫고 같은 명령을 다시 실행하면 됩니다.
-
-앱을 지우려면 다음을 실행합니다. 강의 데이터는 그대로 남습니다.
+Mac:
 
 ```sh
-scripts/install-desktop.sh --uninstall
+scripts/install-mac.sh
 ```
+
+Windows(PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-windows.ps1
+```
+
+이제 **GaNaDa-Scribe**를 Ubuntu는 앱 메뉴, Mac은 Spotlight나 홈 폴더의 응용 프로그램 폴더, Windows는 시작 메뉴에서 열 수 있습니다. 업데이트할 때도 이 폴더가 필요하므로 지우지 마세요. 코드가 바뀌면 앱을 닫고 같은 명령을 다시 실행하면 됩니다.
+
+앱을 지우려면 창을 닫고 같은 명령 끝에 `--uninstall`(Windows는 `-Uninstall`)을 붙여 실행합니다. 강의 데이터는 그대로 남습니다.
 
 **앱 창:** Chrome, Chromium, Edge, Brave 중 하나가 있으면 별도의 창으로 열리고, 없으면 기본 브라우저의 탭으로 열립니다.
 
@@ -125,7 +145,7 @@ scripts/install-desktop.sh --uninstall
 
 ### 멈추고 이어서 하기
 
-**Stop**을 누르면 그때까지의 결과가 저장되고, **Resume**을 누르면 멈춘 곳부터 이어집니다. 앱이나 컴퓨터를 껐다 켜도 마찬가지입니다. 지금 문장을 마치느라 멈추는 데 몇 분 걸릴 수 있습니다. 작업 중에는 컴퓨터가 저절로 절전 상태가 되지 않습니다(GNOME 기준).
+**Stop**을 누르면 그때까지의 결과가 저장되고, **Resume**을 누르면 멈춘 곳부터 이어집니다. 앱이나 컴퓨터를 껐다 켜도 마찬가지입니다. 지금 문장을 마치느라 멈추는 데 몇 분 걸릴 수 있습니다. 작업 중에는 컴퓨터가 저절로 절전 상태가 되지 않습니다(Ubuntu에서는 GNOME을 쓸 때).
 
 ### 여러 강의를 차례로 인식하기
 
@@ -133,7 +153,7 @@ scripts/install-desktop.sh --uninstall
 
 - 홈 화면에서 **Choose lessons**를 누릅니다.
 - 폴더나 재생목록의 **⋯ → Recognize…** 를 고릅니다.
-- 목록에서 Shift 또는 Ctrl을 누른 채 여러 강의를 고르고, 오른쪽 버튼을 눌러 **Recognize…** 를 고릅니다.
+- 목록에서 Shift 또는 Ctrl(Mac은 Command)을 누른 채 여러 강의를 고르고, 오른쪽 버튼을 눌러 **Recognize…** 를 고릅니다.
 
 대기 목록에서는 순서를 앞당기거나 강의를 뺄 수 있습니다. **Pause**를 누르면 새 강의를 시작하지 않으며, 지금 인식 중인 강의는 계속됩니다. **Continue**를 누르면 다시 이어집니다.
 
@@ -200,7 +220,7 @@ scripts/install-desktop.sh --uninstall
 | **TXT** | 일반 텍스트 |
 | **SRT** | 자막 파일 |
 
-따로 저장하지 않아도 모든 강의의 마크다운 파일이 `~/Documents/Korean Lessons`에 자동으로 만들어지고, 강의가 바뀌면 갱신됩니다. 폴더를 바꾸거나 기능을 끄려면 **Settings → Markdown files**로 가세요.
+따로 저장하지 않아도 모든 강의의 마크다운 파일이 문서 폴더의 `Korean Lessons`에 자동으로 만들어지고, 강의가 바뀌면 갱신됩니다. 폴더를 바꾸거나 기능을 끄려면 **Settings → Markdown files**로 가세요.
 
 이 폴더의 파일을 직접 고치면 앱은 그 파일을 덮어쓰지 않습니다. 새 파일을 받으려면 고친 파일을 옮기거나 이름을 바꾸세요.
 
@@ -219,7 +239,7 @@ scripts/install-desktop.sh --uninstall
 
 ## 11. 단축키
 
-한글 입력 상태에서도 작동합니다. 영상 안쪽을 누른 뒤에는 페이지의 다른 곳을 한 번 눌러야 단축키가 다시 작동합니다.
+Mac에서도 Ctrl은 Control 키, Alt는 Option 키를 씁니다. 한글 입력 상태에서도 작동합니다. 영상 안쪽을 누른 뒤에는 페이지의 다른 곳을 한 번 눌러야 단축키가 다시 작동합니다.
 
 | 키 | 하는 일 |
 |---|---|
@@ -254,7 +274,7 @@ scripts/install-desktop.sh --uninstall
 | 생방송이라 추가되지 않음 | 방송이 끝난 뒤 다시 추가합니다. |
 | 대기 목록이 멈춤 | 인터넷이나 메모리 문제로 멈췄을 수 있습니다. 홈 화면에서 원인을 확인하고 **Continue**를 누릅니다. |
 | Claude 기능이 안 됨 | 터미널에서 `claude`가 실행되고 로그인되어 있는지 확인합니다. |
-| "The app isn't running any more"가 나옴 | 앱 메뉴에서 앱을 다시 열고 페이지를 새로 고칩니다. |
+| "The app isn't running any more"가 나옴 | 앱을 다시 열고 페이지를 새로 고칩니다. |
 | 단축키가 안 됨 | 영상 바깥쪽을 한 번 누릅니다. |
 
 유튜브가 바뀌어 내려받기가 안 될 때는 다음을 실행한 뒤 앱을 다시 엽니다.
@@ -265,7 +285,10 @@ uv tool upgrade lesson-stt --upgrade-package yt-dlp
 
 ## 13. 내 데이터와 개인정보
 
-- 글, 고친 내용, 마지막 강의의 오디오는 `~/.local/share/korean-lesson-stt/`에 있습니다. 백업하려면 앱을 닫고 이 폴더를 복사하세요.
+- 글, 고친 내용, 마지막 강의의 오디오는 아래 폴더에 있습니다. 백업하려면 앱을 닫고 이 폴더를 복사하세요.
+  - Ubuntu: `~/.local/share/korean-lesson-stt/`
+  - Mac: `~/Library/Application Support/GaNaDa-Scribe/`
+  - Windows: `%LOCALAPPDATA%\GaNaDa-Scribe\`
 - 음성 인식은 모두 내 컴퓨터에서 이루어집니다.
 - **Claude 버튼을 누를 때만** 글이 Claude로 전송됩니다. **Readable**과 **Refine**은 강의 글 전체와 화면에서 읽은 글자를, **Check**와 **Suggest terms**는 강의 제목과 일부 문장을 보냅니다.
 - 슬라이드 읽기를 켜면 영상에 보이는 이름이나 채팅도 전송되는 글자에 들어갈 수 있습니다. 사진 자체는 전송되지 않습니다.

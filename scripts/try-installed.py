@@ -30,6 +30,8 @@ def wait(what: str, true, seconds: int) -> None:
     end = time.monotonic() + seconds
     while not true():
         if time.monotonic() > end:
+            log = Path.home() / "Library/Logs/GaNaDa-Scribe.log"
+            print(log.read_text() if log.exists() else "no log")
             sys.exit(f"FAILED: {what}")
         time.sleep(1)
     print("ok:", what)

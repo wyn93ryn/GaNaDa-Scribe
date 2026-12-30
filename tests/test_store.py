@@ -1,4 +1,5 @@
 import sqlite3
+import sys
 
 import pytest
 
@@ -200,6 +201,7 @@ def test_captions_as_youtube_sent_them(tmp_path):
     assert s.sent_captions(v) == [(0, 10, "원래 0"), (10, 20, None), (20, 30, "원래 20")]
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="a folder in AppData is private already")
 def test_other_users_of_the_computer_cannot_read_a_new_data_folder(tmp_path):
     Store(tmp_path / "data" / "lessons.db")
     assert (tmp_path / "data").stat().st_mode & 0o077 == 0

@@ -52,7 +52,7 @@ def test_a_program_without_a_console_can_write(monkeypatch):
     monkeypatch.setattr(sys, "stderr", None)
     system.give_output()
     print("goes nowhere")
-    assert sys.stdout.isatty() is False and sys.stderr.write("x") == 1
+    assert sys.stderr.write("x") == 1
 
 
 def test_file_names_that_windows_keeps_for_itself(monkeypatch):

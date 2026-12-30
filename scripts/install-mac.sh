@@ -46,10 +46,13 @@ cat > "$app/Contents/Info.plist" <<EOF
   <key>LSUIElement</key><true/>
 </dict></plist>
 EOF
-# It starts the app and ends, so that opening it again shows the window again.
+# It starts the app and ends, so that opening it again shows the window again. "set -m" gives the app a process group
+# of its own, as macOS stops everything in the group of a program that has ended.
 cat > "$app/Contents/MacOS/GaNaDa-Scribe" <<EOF
 #!/bin/sh
-nohup "$(uv tool dir --bin)/lesson-stt" --app >/dev/null 2>&1 &
+set -m
+mkdir -p "\$HOME/Library/Logs"
+nohup "$(uv tool dir --bin)/lesson-stt" --app </dev/null >>"\$HOME/Library/Logs/GaNaDa-Scribe.log" 2>&1 &
 EOF
 chmod +x "$app/Contents/MacOS/GaNaDa-Scribe"
 echo "Installed. Open GaNaDa-Scribe from Spotlight, or from the Applications folder in your home folder."

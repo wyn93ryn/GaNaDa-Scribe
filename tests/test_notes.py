@@ -27,7 +27,7 @@ def file(tmp_path):
 
 
 def files(tmp_path):
-    return sorted(str(p.relative_to(tmp_path / "n")) for p in (tmp_path / "n").rglob("*") if p.is_file())
+    return sorted(p.relative_to(tmp_path / "n").as_posix() for p in (tmp_path / "n").rglob("*") if p.is_file())
 
 
 def correct(store, text):

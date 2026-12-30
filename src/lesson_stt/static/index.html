@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean Lesson STT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script src="shortcuts.js" defer></script>
+<script src="app.js" defer></script>
+<script src="keywords.js" defer></script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6M18 13l1.2 2.8L22 17l-2.8 1.2L18 21l-1.2-2.8L14 17l2.8-1.2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.8 10.6l2 2 3.4-3.8"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5l3.5 3.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V5M17 16V9"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6.5l2 2.5H21V19H3z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h9M4 18h9M16.5 12.5v7l5-3.5z"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4.5L6 21z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M9.5 4.5v15"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.6-1.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-whole" viewBox="0 0 24 24"><path d="M4 5v14M20 5v14M7.5 12h9M10 9l-3 3 3 3M14 9l3 3-3 3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><path d="M4 5h16M4 10h6M4 15h5M4 20h6"/><circle cx="15.5" cy="14" r="4"/><path d="M18.5 17l3 3"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="i-newfolder" viewBox="0 0 24 24"><path d="M3 6.5h6.5l2 2.5H21V19H3zM12 11.5v5M9.5 14h5"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></symbol>
+  <symbol id="i-outline" viewBox="0 0 24 24"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h7"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 20h16"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></symbol>
+  <symbol id="i-refine" viewBox="0 0 24 24"><path d="M4 20 14.5 9.5M12.5 7.5l4 4M17 3l.9 2.1L20 6l-2.1.9L17 9l-.9-2.1L14 6l2.1-.9zM20 13l.6 1.4 1.4.6-1.4.6L20 17l-.6-1.4L18 15l1.4-.6zM8 3l.6 1.4L10 5l-1.4.6L8 7l-.6-1.4L6 5l1.4-.6z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.5V20h12V9.5M10 20v-6h4v6"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h10M4 12h10M4 18h6M18 9v9M14 14.5l4 4 4-4"/></symbol>
+  <symbol id="i-remove" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M5 4.5h14M12 20V9M6.5 14 12 8.5l5.5 5.5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+</svg>
+<header>
+  <button id="sidebar" title="Show or hide the lesson list" class="only" aria-label="Lesson list" aria-controls="lessons"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></button>
+  <h1><button id="home-button" title="Home: an overview of your lessons, folders and notes"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Korean Lesson STT</span></button></h1>
+  <form id="add">
+    <label id="url-box" class="field" title="Paste a YouTube video or playlist link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><input id="url" type="text" aria-label="YouTube video or playlist link" placeholder="Paste a YouTube link" autocomplete="off" required></label>
+    <button class="primary" title="Add this video, or every lesson of this playlist"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add</span></button>
+    <button type="button" id="mark-link" class="only" aria-label="Bookmark this link" title="Bookmark: save this link for later, without adding its lessons"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg></button>
+  </form>
+  <label id="search-box" class="field" title="Search all lessons"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" aria-label="Search all lessons"></label>
+  <button id="open-settings" class="only" title="Settings" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button>
+</header>
+<p id="alert" role="alert" hidden></p>
+<div id="body">
+  <nav id="lessons" aria-label="Lessons">
+    <div id="tree-head"><h3>Lessons</h3><button id="folder-new" class="small only" title="New folder" aria-label="New folder"><svg class="icon" aria-hidden="true"><use href="#i-newfolder"/></svg></button><button id="collapse" class="small only" title="Close all folders" aria-label="Close all folders"><svg class="icon" aria-hidden="true"><use href="#i-collapse"/></svg></button></div>
+    <div id="tree" role="tree" aria-multiselectable="true" aria-label="Folders and lessons"></div>
+    <p id="tree-note" class="hint" role="status" hidden></p>
+  </nav>
+  <main>
+    <section id="home" aria-labelledby="home-title" hidden>
+      <h2 id="home-title">Your Korean lessons as text</h2>
+      <p class="hint">This app turns YouTube lessons into Korean transcripts, helps you correct them, and keeps each one as a Markdown note.</p>
+      <p id="home-empty" hidden>Add your first lesson: paste a YouTube link above. A playlist link adds every lesson in it.</p>
+      <dl id="home-numbers"></dl>
+      <div id="home-parts">
+        <section id="home-folders" hidden><h3>Folders and playlists</h3>
+          <table><thead><tr><th>Name</th><th>Lessons</th><th>Length</th><th>Recognized</th><th>Readable</th></tr></thead><tbody></tbody></table>
+        </section>
+        <section id="home-queue"><h3>Waiting list</h3><p role="status"></p><ol></ol>
+          <div><button id="queue-add" title="Choose several lessons to recognize one after another"><svg class="icon" aria-hidden="true"><use href="#i-queue"/></svg><span>Choose lessons</span></button>
+            <button id="queue-pause"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause</span></button></div>
+        </section>
+        <section id="home-recent" hidden><h3>Continue</h3><ul></ul></section>
+        <section id="home-todo" hidden><h3>Needs a look</h3><ul></ul></section>
+        <section id="home-notes"><h3>Notes</h3><p></p><ul></ul></section>
+        <section id="home-about"><h3>What you can do</h3>
+          <ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span><b>Recognize</b> turns speech into text where YouTube's captions are poor or missing.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Check</b> suggests fixes for the words that recognition was unsure of.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg><span><b>Correct</b> plays each line, so you can fix it by ear.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span><b>Readable</b> makes smooth sentences, topics and an outline.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-refine"/></svg><span><b>Refine</b> checks every sentence once more for the Markdown note.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span><b>Search</b>, at the top, looks through all lessons at once.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-queue"/></svg><span><b>Several lessons:</b> Shift-click or Ctrl-click them in the list, then right-click to recognize them.</span></li>
+          </ul>
+          <p class="hint">Check, Readable, Refine and Suggest terms send text to Claude, only when you choose them. Otherwise your transcripts stay on this computer.</p>
+        </section>
+      </div>
+    </section>
+    <section id="results" hidden>
+      <h2 id="results-title"></h2>
+      <div id="hits"></div>
+    </section>
+    <section id="lesson" hidden>
+      <div id="heading">
+        <h2 id="title"></h2>
+        <button id="star" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z"/></svg></button>
+        <div id="star-menu" popover aria-label="Bookmark">
+          <label><input id="star-video" type="checkbox"> This video</label>
+          <label><input id="star-playlist" type="checkbox"> <span id="star-playlist-name"></span></label>
+        </div>
+        <p id="channel" hidden><a target="_blank" rel="noreferrer" title="Open the channel on YouTube"></a></p>
+        <span id="legend" class="hint"></span>
+        <span id="panels"><button id="show-outline" class="toggle" title="Show or hide the outline" hidden><svg class="icon" aria-hidden="true"><use href="#i-outline"/></svg><span>Outline</span></button></span>
+        <button id="refine" hidden><svg class="icon" aria-hidden="true"><use href="#i-refine"/></svg><span>Refine</span></button>
+        <span id="saves" class="group" role="group" aria-label="Save"><a id="save-md" class="button" download title="Save as Markdown, with headings and links, for Argo Notes and Patio of Comprehension"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Markdown</span></a><a id="save-txt" class="button" download title="Save as plain text">TXT</a><a id="save-srt" class="button" download title="Save as subtitles">SRT</a></span>
+      </div>
+      <div id="timeline">
+        <div id="strip"><div id="strip-pauses"></div><div id="strip-left"></div><div id="strip-done"></div><div id="strip-drag" hidden></div><div id="strip-here"></div></div>
+        <div id="zoom" class="group" role="group" aria-label="Zoom the time bar">
+          <button id="zoom-out" class="only" title="Zoom out" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <button id="zoom-in" class="only" title="Zoom in. You can also turn the mouse wheel over the bar" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <button id="zoom-whole" class="only" title="Show the whole lesson" aria-label="Show the whole lesson"><svg class="icon" aria-hidden="true"><use href="#i-whole"/></svg></button>
+        </div>
+        <div id="strip-hours" aria-hidden="true"></div>
+        <div id="overview" title="The whole lesson. Drag to move the part shown above" hidden><div id="overview-part"></div></div>
+      </div>
+      <div id="tools">
+        <button id="recognize" class="primary" title="Turn the speech of this lesson, or a part of it, into text"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>Recognize</span></button>
+        <button id="check" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span></span></button>
+        <label id="original-label"><input id="original" type="checkbox"> Show YouTube's captions</label>
+        <button id="correct" title="Listen to each line and correct it, with the keyboard" hidden><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg><span>Correct</span></button>
+        <button id="polish" hidden><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg><span></span></button>
+        <label id="smooth-label"><input id="smooth" type="checkbox"> Smooth text</label>
+        <label id="find-box" class="field" title="Find in this lesson"><svg class="icon" aria-hidden="true"><use href="#i-find"/></svg><input id="find" type="search" aria-label="Find in this lesson"></label>
+        <span id="found" role="status"></span>
+        <button id="only-found" title="Show only the matches, without the lines between them" hidden><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span>Matches</span></button>
+      </div>
+      <div id="job" role="status" hidden><progress id="bar"></progress><span id="job-text"></span><button id="job-button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span></span></button></div>
+      <div id="waiting" role="status" hidden><span id="waiting-text"></span><button id="waiting-remove" title="Take this lesson out of the waiting list">Remove</button></div>
+      <div id="correcting" role="group" aria-label="Correcting" hidden>
+        <button id="hear" title="Play this line again (Alt+Enter)"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg><span>Hear</span></button>
+        <button id="get-audio" title="Downloads this lesson's audio from YouTube, so that lines can be played here. Only one lesson's audio is kept"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg><span>Get audio</span></button>
+        <select id="correct-which" aria-label="Lines to go through">
+          <option value="all">Every line</option>
+          <option value="unclear">Unclear lines</option>
+        </select>
+        <span id="correct-count" role="status"></span>
+        <button id="open-accuracy" title="How much of the recognized text was right, and which quality does best"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Accuracy</span></button>
+        <button id="correct-done" class="primary">Done</button>
+        <span class="hint"><kbd>Enter</kbd> right, next line · <kbd>Alt+Enter</kbd> hear again · <kbd>Alt+↓</kbd> skip · <kbd>Alt+↑</kbd> back · <kbd>Esc</kbd> done</span>
+      </div>
+      <div id="task" role="status" hidden><span id="task-text"></span><button id="task-button"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg><span></span></button></div>
+      <div id="review" role="status" hidden><span id="review-text"></span> <button id="next-fix" title="Go to the next suggested fix"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg><span>Next</span></button> <button id="accept-all" title="Accept every suggested fix in this lesson"><svg class="icon" aria-hidden="true"><use href="#i-yes"/></svg><span>Accept all</span></button></div>
+      <p id="polish-text" role="status" hidden></p>
+      <p id="note"></p>
+      <div id="stage">
+        <div id="beside">
+          <div id="video" hidden><div id="player"></div></div>
+          <section id="outline" aria-label="Outline" hidden><ol lang="ko"></ol></section>
+        </div>
+        <ol id="lines" class="lines" lang="ko" tabindex="-1"></ol>
+      </div>
+    </section>
+    <section id="settings" aria-labelledby="settings-title" hidden>
+      <div id="settings-head"><h2 id="settings-title">Settings</h2><button id="settings-done" class="primary">Done</button></div>
+      <p class="hint">Changes apply right away and are kept on this computer.</p>
+      <div id="preview" lang="ko" aria-label="Preview"><ol class="lines">
+        <li class="stt"><a class="time">0:12:51</a><span class="text">순환 신경망은 앞에서 본 내용을 기억하면서 다음 입력을 처리합니다.</span></li>
+        <li class="now"><a class="time">0:12:58</a><span class="text">그래서 문장이나 음성처럼 순서가 있는 데이터(sequence)에 잘 맞아요.</span></li>
+        <li><a class="time">0:13:05</a><span class="text">다음은 LSTM과 GRU를 비교해 보겠습니다.</span></li>
+      </ol></div>
+      <form id="ui">
+        <fieldset><legend>Theme</legend>
+          <label>Appearance <select id="theme-mode">
+            <option value="system">Match system</option>
+            <option value="light">Always light</option>
+            <option value="dark">Always dark</option>
+          </select></label>
+          <label>Light theme <select id="theme-light">
+            <option value="light">Light</option>
+            <option value="tokyo-night-light">Tokyo Night Light</option>
+            <option value="rose-pine-dawn">Rosé Pine Dawn</option>
+          </select></label>
+          <label>Dark theme <select id="theme-dark">
+            <option value="dark">Dark</option>
+            <option value="tokyo-night">Tokyo Night</option>
+            <option value="rose-pine">Rosé Pine</option>
+            <option value="rose-pine-moon">Rosé Pine Moon</option>
+          </select></label>
+        </fieldset>
+        <fieldset><legend>Fonts</legend>
+          <label>App font <select id="ui-font"><option value="">Default</option></select></label>
+          <label>App size <span><input id="ui-size" type="range" min="12" max="20" step="1"> <output></output></span></label>
+          <label>Transcript font <select id="ui-text-font"><option value="">Same as the app</option></select></label>
+          <label>Transcript size <span><input id="ui-text-size" type="range" min="12" max="28" step="1"> <output></output></span></label>
+          <label>Line spacing <select id="ui-text-gap">
+            <option value="1.35">Tight</option>
+            <option value="1.55">Normal</option>
+            <option value="1.8">Loose</option>
+          </select></label>
+        </fieldset>
+        <fieldset><legend>Layout</legend>
+          <label>Spacing <select id="ui-space">
+            <option value="tight">Tight</option>
+            <option value="roomy">Roomy</option>
+          </select></label>
+          <label>Transcript width <select id="ui-text-width">
+            <option value="full">Full width</option>
+            <option value="narrow">Limited</option>
+          </select></label>
+          <label>Video and outline width <span><input id="ui-beside" type="range" min="20" max="60" step="2"> <output></output></span></label>
+          <label>Show the lesson list <input id="ui-sidebar" type="checkbox"></label>
+          <label>Show the video <input id="ui-video" type="checkbox"></label>
+          <label>Follow the video in the transcript <input id="ui-follow" type="checkbox"></label>
+        </fieldset>
+      </form>
+      <section id="keywords" aria-labelledby="keywords-title">
+        <h3 id="keywords-title">Keywords</h3>
+        <p class="hint">Words of a group are shown in its colour in the transcript and in search results. Korean endings may follow a word: 신경망 also finds 신경망은. Words of one or two syllables are found only where a word begins, so 로스 is not found in 크로스. Upper and lower case don't matter.</p>
+        <div id="keywords-list"></div>
+        <button id="keywords-add" type="button"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add a group</span></button>
+      </section>
+      <form id="notes"><fieldset><legend>Markdown files</legend>
+        <label>Keep a file of every lesson <input id="notes-on" type="checkbox"></label>
+        <label>Folder <input id="notes-folder" autocomplete="off" spellcheck="false"></label>
+        <label>Put the files in the folders of the lesson list <input id="notes-in-folders" type="checkbox"></label>
+        <p class="hint">Argo Notes finds lessons in any folder. Patio of Comprehension needs a version newer than 0.6.0 for this; older ones don't find lessons of a playlist that is inside a folder.</p>
+        <p class="hint" id="notes-text" role="status"></p>
+      </fieldset></form>
+      <section id="keys" aria-labelledby="keys-title">
+        <h3 id="keys-title">Keyboard shortcuts</h3>
+        <p class="hint">Click a shortcut to change it. After clicking inside the video, click the page once so that it gets your keys again.</p>
+        <p id="keys-text" role="status"></p>
+        <div id="keys-list"></div>
+        <p class="hint">While correcting by ear: <kbd>Enter</kbd> right, next line · <kbd>Alt+Enter</kbd> hear again · <kbd>Alt+↓</kbd> skip · <kbd>Alt+↑</kbd> back · <kbd>Esc</kbd> done. In the lesson list: arrow keys, <kbd>Enter</kbd> opens, <kbd>F2</kbd> shows the menu.</p>
+      </section>
+      <button id="ui-reset" title="Set the themes, fonts, layout and shortcuts back. Keywords and Markdown files stay as they are"><svg class="icon" aria-hidden="true"><use href="#i-again"/></svg><span>Reset to defaults</span></button>
+    </section>
+  </main>
+</div>
+<div id="place-menu" popover aria-labelledby="place-title">
+  <p id="place-title"></p>
+  <form id="folder-rename"><input aria-label="Name of the folder" maxlength="60" autocomplete="off" required><button>Rename</button></form>
+  <button id="place-recognize" title="Choose what to recognize here, one lesson after another"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>Recognize…</span></button>
+  <div id="place-choices" role="radiogroup" aria-label="Move to"></div>
+  <form id="place-new"><input maxlength="60" autocomplete="off" required><button>Add</button></form>
+  <button id="folder-delete" title="What is in it moves up one level. No lesson is deleted">Delete folder</button>
+  <p id="place-error" role="alert" hidden></p>
+</div>
+<div id="pick-menu" popover aria-labelledby="pick-title">
+  <p id="pick-title"></p>
+  <button id="pick-recognize" title="Recognize these one after another, from the top down"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>Recognize…</span></button>
+  <button id="pick-clear">Clear selection</button>
+</div>
+<dialog id="polish-dialog" aria-labelledby="polish-title">
+  <form id="polish-form" method="dialog" class="form">
+    <h2 id="polish-title">Make a readable version</h2>
+    <p>Claude makes the text read smoothly, replaces misheard words with ones that fit the lesson's subject, and writes an outline. Where you recognized the speech, it compares that text with YouTube's captions and keeps the right words. Your original text is kept. Changes you made in the readable text itself are replaced when it is made again.</p>
+    <fieldset>
+      <legend>Style</legend>
+      <label><input type="radio" name="style" value="fluent" checked> Fluent: every line is a complete, natural sentence</label>
+      <label><input type="radio" name="style" value="close"> Close to the speech: fix mistakes and drop filler</label>
+    </fieldset>
+    <label><input id="slides" type="checkbox" checked> Also read the slides and code shown in the video</label>
+    <p class="hint">This helps most with technical terms. It is done on this computer, before the text is improved.</p>
+    <p class="hint">Sends all of this lesson's text to Claude, with the words read from the screen. If names or chats are visible in the video, they can be among them. Terms that make no sense are looked up on the web. Uses your Claude plan.</p>
+    <p id="polish-time" role="status"></p>
+    <div class="actions"><button type="button" id="polish-cancel">Cancel</button><button class="primary">Start</button></div>
+  </form>
+</dialog>
+<dialog id="refine-dialog" aria-labelledby="refine-title">
+  <form id="refine-form" method="dialog" class="form">
+    <h2 id="refine-title">Refine the Markdown text</h2>
+    <p>Claude goes over every sentence of the readable text again. It compares it with what was heard, searches the web for terms and names, and corrects what is still wrong or reads badly. The Markdown file is updated with the result.</p>
+    <p id="refine-first">This lesson has no finished readable version yet, so that is made first.</p>
+    <p class="hint">Lines you corrected yourself stay as you wrote them, and what was recognized is kept. Claude can still make mistakes, so check important parts by ear.</p>
+    <p class="hint">Sends all of this lesson's text to Claude, with any words that were read from the slides. Uses the most careful model, which takes more of your Claude plan than Readable does.</p>
+    <p id="refine-time" role="status"></p>
+    <div class="actions"><button type="button" id="refine-cancel">Cancel</button><button class="primary">Start</button></div>
+  </form>
+</dialog>
+<dialog id="several" aria-labelledby="several-title">
+  <form id="several-form" method="dialog" class="form">
+    <h2 id="several-title">Recognize several lessons</h2>
+    <p>They are recognized one after another from the top down, each as a whole. What is recognized already is left as it is.</p>
+    <label><input id="several-all" type="checkbox"> <span>All of these</span></label>
+    <div id="several-list" role="group" aria-label="Lessons"></div>
+    <fieldset>
+      <legend>Quality</legend>
+      <label><input type="radio" name="model" value="best"> Best</label>
+      <label><input type="radio" name="model" value="accurate"> Accurate</label>
+      <label><input type="radio" name="model" value="fast"> Fast, with more mistakes</label>
+    </fieldset>
+    <p id="several-time" role="status"></p>
+    <p class="hint">You can close the window meanwhile: the app goes on until the list is done. If you turn the computer off, it continues the next time you open the app.</p>
+    <div class="actions"><button type="button" id="several-cancel">Cancel</button><button class="primary" id="several-start">Add to the waiting list</button></div>
+  </form>
+</dialog>
+<audio id="sound" preload="none"></audio>
+<dialog id="accuracy" aria-labelledby="accuracy-title">
+  <form id="compare" class="form" method="dialog">
+    <h2 id="accuracy-title">Accuracy</h2>
+    <p id="accuracy-text" role="status"></p>
+    <table id="accuracy-table" hidden><thead><tr><th>Text</th><th>Right</th><th>Measured on</th><th></th></tr></thead><tbody></tbody></table>
+    <p class="hint">The share of characters that match the text you checked. Spaces and punctuation don't count.</p>
+    <fieldset id="compare-choices">
+      <legend>Compare on the speech you checked</legend>
+      <label><input type="checkbox" name="model" value="accurate" checked> Accurate and Best</label>
+      <label><input type="checkbox" name="model" value="fast" checked> Fast</label>
+      <label id="plain-label"><input type="checkbox" id="plain" checked> Also without course terms</label>
+    </fieldset>
+    <p class="hint" id="compare-hint"></p>
+    <p id="compare-time" role="status"></p>
+    <div class="actions"><button type="button" id="accuracy-close">Close</button><button class="primary" id="compare-start">Compare</button></div>
+  </form>
+</dialog>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="part" class="form" method="dialog" novalidate>
+    <h2 id="dialog-title">Recognize part of this lesson</h2>
+    <div class="times">
+      <label>From <input id="from" inputmode="numeric" autocomplete="off"></label>
+      <label>To <input id="to" inputmode="numeric" autocomplete="off"></label>
+      <button type="button" id="whole">Whole lesson</button>
+    </div>
+    <fieldset>
+      <legend>Quality</legend>
+      <label><input type="radio" name="model" value="best"> Best</label>
+      <label><input type="radio" name="model" value="accurate"> Accurate</label>
+      <label><input type="radio" name="model" value="fast"> Fast, with more mistakes</label>
+    </fieldset>
+    <p class="hint">Best shows the same text as Accurate. A second recognizer listens too, and what it hears improves the readable version.</p>
+    <label>Course terms
+      <textarea id="terms" rows="3" placeholder="전이학습, 가중치, VGG16, PyTorch"></textarea>
+    </label>
+    <p class="hint">Words the lecturer uses often, separated by commas. They help recognition spell them correctly, and are kept for this course only.</p>
+    <div><button type="button" id="suggest">Suggest terms</button> <span class="hint">Sends this lesson's title and some of its captions to Claude, which searches the web.</span></div>
+    <p id="suggest-error" role="alert" hidden></p>
+    <p id="estimate" role="status"></p>
+    <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="begin">Start recognizing</button></div>
+  </form>
+</dialog>
+</body>
+</html>

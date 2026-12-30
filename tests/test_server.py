@@ -1,5 +1,7 @@
 import threading
 import time
+import tomllib
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -86,6 +88,14 @@ def client(store, jobs, yt):
 
 def add(client, url=LINK):
     return client.post("/api/links", json={"url": url})
+
+
+def test_about(client):
+    project = tomllib.loads((Path(__file__).parent.parent / "pyproject.toml").read_text())["project"]
+    assert client.get("/api/about").json() == {"version": project["version"]}
+    page = client.get("/").text
+    assert 'href="https://github.com/wyn93ryn/GaNaDa-Scribe"' in page and 'src="repo-qr.svg"' in page
+    assert client.get("/repo-qr.svg").headers["content-type"].startswith("image/svg+xml")
 
 
 def test_captions_shown_without_starting_job(client, jobs):

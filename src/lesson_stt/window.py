@@ -26,8 +26,8 @@ def open_window(url: str) -> None:
 
 def notify(message: str) -> None:
     if shutil.which("notify-send"):
-        subprocess.run(["notify-send", "--app-name=Korean Lesson STT", "--icon=korean-lesson-stt",
-                        "Korean Lesson STT", message], check=False)
+        subprocess.run(["notify-send", "--app-name=GaNaDa-Scribe", "--icon=korean-lesson-stt",
+                        "GaNaDa-Scribe", message], check=False)
 
 
 class Pages:

@@ -6,6 +6,7 @@ import sys
 import threading
 from contextlib import asynccontextmanager
 from dataclasses import replace
+from importlib.metadata import version
 import urllib.request
 from pathlib import Path
 from typing import Annotated, Literal
@@ -117,7 +118,7 @@ def create_app(store: Store, jobs: Jobs, loader: CaptionLoader, youtube=youtube,
         polisher.stop()
         await asyncio.to_thread(notes.stop)
 
-    app = FastAPI(title="Korean Lesson STT", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="GaNaDa-Scribe", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.state.busy = lambda: jobs.busy() or checker.busy() or polisher.busy()
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
 
@@ -293,6 +294,10 @@ def create_app(store: Store, jobs: Jobs, loader: CaptionLoader, youtube=youtube,
     @app.get("/api/home")
     def home():
         return {"done": store.work_done(), "notes": {**notes.state(), "files": notes.files()}}
+
+    @app.get("/api/about")
+    def about():
+        return {"version": version("lesson-stt")}
 
     @app.get("/api/fonts")
     def fonts():
@@ -501,7 +506,7 @@ def main() -> None:
         if desktop:
             quit_when_closed(pages, app.state.busy, stop)
         else:
-            print(f"Korean Lesson STT is open at {URL}. Press Ctrl+C here to quit.")
+            print(f"GaNaDa-Scribe is open at {URL}. Press Ctrl+C here to quit.")
 
     threading.Thread(target=when_ready, daemon=True).start()
     try:

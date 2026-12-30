@@ -297,6 +297,10 @@ mark { background: var(--mark); color: inherit; }
 dialog { width: min(32rem, calc(100vw - 2rem)); background: var(--page); color: var(--ink); border: 1px solid var(--rule); border-radius: 10px; padding: 1.5rem; }
 dialog::backdrop { background: rgb(17 25 39 / .45); }
 .form { display: grid; gap: 1rem; }
+#about dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: 0; }
+#about dt { color: var(--quiet); }
+#about dd { margin: 0; overflow-wrap: anywhere; }
+#about img { justify-self: center; border-radius: 6px; }
 .times { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
 .times input { display: block; width: 7rem; }
 fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 1.2rem; flex-wrap: wrap; }
@@ -317,7 +321,8 @@ textarea { display: block; width: 100%; }
   #saves { margin-left: 0; }
   header { flex-flow: row wrap; align-items: center; }
   #add, #search-box { flex: 1 1 100%; }
-  #open-settings { order: -1; margin-left: auto; }
+  #open-settings, #open-about { order: -1; }
+  #open-settings { margin-left: auto; }
   #sidebar, header h1 { order: -2; }
 }
 #lines textarea[aria-invalid] { border-color: var(--alert); outline-color: var(--alert); }

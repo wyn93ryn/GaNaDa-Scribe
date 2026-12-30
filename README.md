@@ -1,7 +1,9 @@
-# Korean Lesson STT
+# GaNaDa-Scribe
 
 Korean transcripts for YouTube lessons, on your own Ubuntu computer. It loads
 YouTube's Korean captions, and re-recognizes the parts where they read badly.
+
+**[한국어 사용 설명서](docs/user-guide.ko.md)** (user guide in Korean)
 
 ## Install
 
@@ -11,7 +13,7 @@ Needs [uv](https://docs.astral.sh/uv/), `ffmpeg` and Node.js.
 scripts/install-desktop.sh
 ```
 
-This installs **Korean Lesson STT** in the app menu, for your user only. Keep
+This installs **GaNaDa-Scribe** in the app menu, for your user only. Keep
 this folder, because updates are built from it, and run the script again after
 changing the code.
 `scripts/install-desktop.sh --uninstall` removes the app and keeps your lessons.
@@ -90,6 +92,7 @@ To run it from this folder while working on the code: `uv run lesson-stt`.
 - **Settings**, the sliders at the top right, has a light and a dark theme, and whether to switch between
   them with your system (Tokyo Night and Rosé Pine are included); fonts and text sizes; and the
   layout: spacing, widths, and whether to show the lesson list and the video. The button at the top left also hides the list.
+- **About**, the last button at the top right, shows the version, who made the app, and its repository with a QR code.
 - **Keywords**, in Settings, shows words in colours you choose. Make a group, such as "Models" or "Exam", pick its colour and type its
   words, separated by commas. They are coloured in every transcript and in search results. The text and the Markdown files don't change.
 - **Keyboard shortcuts** are listed in Settings. Click one to change it; Backspace removes it. They work while you type

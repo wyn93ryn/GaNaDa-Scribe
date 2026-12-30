@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs Korean Lesson STT as an Ubuntu app for this user. No administrator rights needed.
+# Installs GaNaDa-Scribe as an Ubuntu app for this user. No administrator rights needed.
 # Run again after changing the code. "--uninstall" removes the app and keeps your lessons.
 set -eu
 project=$(cd "$(dirname "$0")/.." && pwd)
@@ -28,7 +28,7 @@ cp "$project/scripts/icon.svg" "$icon"
 cat > "$entry" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Korean Lesson STT
+Name=GaNaDa-Scribe
 Comment=Korean transcripts for YouTube lessons
 Exec="$(uv tool dir --bin)/lesson-stt" --app
 Icon=$icon
@@ -36,4 +36,4 @@ Terminal=false
 Categories=Education;
 StartupWMClass=chrome-localhost__-Default
 EOF
-echo "Installed. Open Korean Lesson STT from your app menu."
+echo "Installed. Open GaNaDa-Scribe from your app menu."

@@ -44,15 +44,18 @@ cat > "$app/Contents/Info.plist" <<EOF
   <key>CFBundleShortVersionString</key><string>$(uv version --project "$project" --short)</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>LSUIElement</key><true/>
+  <key>LSArchitecturePriority</key><array><string>arm64</string></array>
+  <key>LSRequiresNativeExecution</key><true/>
 </dict></plist>
 EOF
 # It starts the app and ends, so that opening it again shows the window again. "set -m" gives the app a process group
-# of its own, as macOS stops everything in the group of a program that has ended.
+# of its own, as macOS stops everything in the group of a program that has ended. A script has no processor type, so
+# without "arch" (and the two keys above) macOS may run all of it as an Intel program.
 cat > "$app/Contents/MacOS/GaNaDa-Scribe" <<EOF
 #!/bin/sh
 set -m
 mkdir -p "\$HOME/Library/Logs"
-nohup "$(uv tool dir --bin)/lesson-stt" --app </dev/null >>"\$HOME/Library/Logs/GaNaDa-Scribe.log" 2>&1 &
+nohup arch -arm64 "$(uv tool dir --bin)/lesson-stt" --app </dev/null >>"\$HOME/Library/Logs/GaNaDa-Scribe.log" 2>&1 &
 EOF
 chmod +x "$app/Contents/MacOS/GaNaDa-Scribe"
 echo "Installed. Open GaNaDa-Scribe from Spotlight, or from the Applications folder in your home folder."

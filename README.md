@@ -1,26 +1,42 @@
-# Korean Lesson STT
+# GaNaDa-Scribe
 
-Korean transcripts for YouTube lessons, on your own Ubuntu computer. It loads
+Korean transcripts for YouTube lessons, on your own computer: Ubuntu, Mac or Windows. It loads
 YouTube's Korean captions, and re-recognizes the parts where they read badly.
+
+**[한국어 사용 설명서](docs/user-guide.ko.md)** (user guide in Korean)
 
 ## Install
 
-Needs [uv](https://docs.astral.sh/uv/), `ffmpeg` and Node.js.
+Needs [uv](https://docs.astral.sh/uv/), `ffmpeg` and Node.js. Get this folder with `git clone` first, then run in it:
+
+**Ubuntu**
 
 ```sh
 scripts/install-desktop.sh
 ```
 
-This installs **Korean Lesson STT** in the app menu, for your user only. Keep
+**Mac** (Apple silicon, macOS 14 or newer; the tools are in [Homebrew](https://brew.sh): `brew install uv ffmpeg node`)
+
+```sh
+scripts/install-mac.sh
+```
+
+**Windows** 10 or 11, 64-bit, in PowerShell (for the tools: `winget install astral-sh.uv Gyan.FFmpeg OpenJS.NodeJS.LTS`, then open a new window)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-windows.ps1
+```
+
+This installs **GaNaDa-Scribe** in the app menu, the Applications folder in your home folder, or the Start menu, for your user only. Keep
 this folder, because updates are built from it, and run the script again after
 changing the code.
-`scripts/install-desktop.sh --uninstall` removes the app and keeps your lessons.
+The same script with `--uninstall` (`-Uninstall` on Windows) removes the app and keeps your lessons.
 
 With Chrome, Chromium, Edge or Brave it opens in its own window; otherwise in a
 tab of your browser. Close it to quit. If recognition is running, that finishes
 first in the background, and you get a notification.
 
-While it works, the computer doesn't go to sleep by itself (on GNOME, as in Ubuntu). The screen can
+While it works, the computer doesn't go to sleep by itself (on Ubuntu, with GNOME). The screen can
 still turn off, and you can still choose Suspend; the work then goes on after waking up.
 
 To run it from this folder while working on the code: `uv run lesson-stt`.
@@ -81,7 +97,7 @@ To run it from this folder while working on the code: `uv run lesson-stt`.
   recognition was sure of are not found this way.
 - **Several lessons:** while one is being recognized, whatever else you start goes into the **Waiting list** on the home page and
   begins by itself. **Choose lessons** there, or **⋯ → Recognize…** on a folder or playlist, adds several at once. In the lesson list,
-  Shift-click selects everything from the last row you clicked, Ctrl-click adds or removes one, and Shift with the arrow keys works
+  Shift-click selects everything from the last row you clicked, Ctrl-click (Command on a Mac) adds or removes one, and Shift with the arrow keys works
   too. Then right-click the selection and choose **Recognize…**. They are recognized in the order of the list, from the top down.
   A closed folder stands for everything in it. Escape clears the selection. You can do one
   next, remove it, or pause the list. **Stop** ends only the lesson that runs; the next one then begins. The list is kept when the
@@ -90,6 +106,7 @@ To run it from this folder while working on the code: `uv run lesson-stt`.
 - **Settings**, the sliders at the top right, has a light and a dark theme, and whether to switch between
   them with your system (Tokyo Night and Rosé Pine are included); fonts and text sizes; and the
   layout: spacing, widths, and whether to show the lesson list and the video. The button at the top left also hides the list.
+- **About**, the last button at the top right, shows the version, who made the app, and its repository with a QR code.
 - **Keywords**, in Settings, shows words in colours you choose. Make a group, such as "Models" or "Exam", pick its colour and type its
   words, separated by commas. They are coloured in every transcript and in search results. The text and the Markdown files don't change.
 - **Keyboard shortcuts** are listed in Settings. Click one to change it; Backspace removes it. They work while you type
@@ -120,7 +137,7 @@ To run it from this folder while working on the code: `uv run lesson-stt`.
   was really said, not a tidied version. What you checked is kept even when you recognize the part again.
 
 The buttons that use Claude need [Claude Code](https://claude.com/claude-code), signed in, and use
-your Claude plan. **Readable** and **Refine** send all of the lesson's text and the words read from the screen; the others send its
+your Claude plan. On Windows, install it with its own installer, not with npm. **Readable** and **Refine** send all of the lesson's text and the words read from the screen; the others send its
 title and some lines. Unless you press one, no transcript leaves your computer.
 
 ## Speed
@@ -136,7 +153,8 @@ Each speech model is downloaded once, the first time it's used (1.6 GB and 0.5 G
 
 ## Your data
 
-Everything is in `~/.local/share/korean-lesson-stt/`: `lessons.db` holds the
+Everything is in one folder: `~/.local/share/korean-lesson-stt/` on Ubuntu, `~/Library/Application Support/GaNaDa-Scribe/` on
+a Mac and `%LOCALAPPDATA%\GaNaDa-Scribe\` on Windows. In it, `lessons.db` holds the
 transcripts and corrections, `audio/` the audio of the last lesson recognized
 (about 160 MB for 7 hours). It stays on your computer, except for what the
 buttons that use Claude send, as described above. The app answers only to this
@@ -152,7 +170,7 @@ uv tool upgrade lesson-stt --upgrade-package yt-dlp
 
 ## Tests
 
-`uv run pytest`
+`uv run pytest`. GitHub runs them on all three systems after each push, and also installs and starts the app there.
 
 ## License
 

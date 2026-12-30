@@ -20,7 +20,7 @@ async function api(path, method = "GET", body) {
   try {
     response = await fetch("/api" + path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body && JSON.stringify(body) });
   } catch {
-    throw new Error("The app isn't running any more. Start Korean Lesson STT again, then reload this page.");
+    throw new Error("The app isn't running any more. Start GaNaDa-Scribe again, then reload this page.");
   }
   const data = response.status === 204 ? null : await response.json().catch(() => null);
   if (!response.ok) throw Object.assign(new Error(data?.message || (typeof data?.detail === "string" ? data.detail : "That didn't work. Check what you entered and try again.")), { code: data?.code });
@@ -1527,6 +1527,10 @@ function showNotes({ on, folder, in_folders, error, kept }) {
 $("notes").onchange = attempt(async () => showNotes(await api("/notes", "PUT", { on: $("notes-on").checked, folder: $("notes-folder").value, in_folders: $("notes-in-folders").checked })));
 $("notes").onsubmit = (e) => { e.preventDefault(); $("notes-folder").blur(); };
 $("open-settings").onclick = attempt(openSettings);
+$("open-about").onclick = attempt(async () => {
+  $("about").showModal();
+  $("about-version").textContent = (await api("/about")).version;
+});
 $("settings-done").onclick = closeSettings;
 $("settings").onkeydown = (e) => { if (e.key === "Escape") closeSettings(); };
 $("sidebar").onclick = () => { localStorage.setItem("ui-sidebar", ui("sidebar") === "on" ? "off" : "on"); changed(); };

@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 
 STATIC = Path(__file__).parent.parent / "src/lesson_stt/static"
-CSS = (STATIC / "style.css").read_text()
+CSS = (STATIC / "style.css").read_text(encoding="utf-8")
 SIDES = {side: re.findall(r'"([\w-]+)"', names)
-         for side, names in re.findall(r"^  (light|dark): \[(.*?)\]", (STATIC / "theme.js").read_text(), re.M)}
+         for side, names in re.findall(r"^  (light|dark): \[(.*?)\]", (STATIC / "theme.js").read_text(encoding="utf-8"), re.M)}
 NAMES = SIDES["light"] + SIDES["dark"]
 BLOCKS = dict(re.findall(r':root\[data-theme="([\w-]+)"\] \{(.*?)\}', CSS, re.S))
 DEFAULT = re.findall(r"--([\w-]+): light-dark\((#\w{6}), (#\w{6})\)", CSS)
@@ -29,7 +29,7 @@ def contrast(a: str, b: str) -> float:
 
 
 def test_menus_script_and_styles_have_the_same_themes():
-    html = (STATIC / "index.html").read_text()
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
     for side, names in SIDES.items():
         menu = re.search(rf'<select id="theme-{side}".*?</select>', html, re.S)[0]
         assert re.findall(r'value="([\w-]+)"', menu) == names
@@ -49,7 +49,7 @@ def test_text_is_readable(theme):
 
 
 def test_settings_page_and_script_agree():
-    script, html = (STATIC / "theme.js").read_text(), (STATIC / "index.html").read_text()
+    script, html = (STATIC / "theme.js").read_text(encoding="utf-8"), (STATIC / "index.html").read_text(encoding="utf-8")
     names = re.findall(r'"([\w-]+)": \[', re.search(r"const UI = \{(.*?)\n\};", script, re.S)[1])
     assert len(names) == 11 and set(names) == set(re.findall(r'id="ui-([\w-]+)"', html)) - {"reset"}
     for name, allowed in re.findall(r'"([\w-]+)": \["[^"]*", \[("[^\]]+)\]\]', script):
@@ -58,7 +58,7 @@ def test_settings_page_and_script_agree():
 
 
 def test_every_icon_used_is_drawn():
-    script, html = (STATIC / "app.js").read_text(), (STATIC / "index.html").read_text()
+    script, html = (STATIC / "app.js").read_text(encoding="utf-8"), (STATIC / "index.html").read_text(encoding="utf-8")
     labels = re.findall(r'label\("([\w-]+)", "(\w+)"', script)
     assert labels and all(re.search(rf'<button id="{id}"[^>]*><svg class="icon".*?<span>', html) for id, _ in labels)
     drawn = set(re.findall(r'<symbol id="i-(\w+)"', html))
@@ -67,7 +67,7 @@ def test_every_icon_used_is_drawn():
 
 
 def test_shortcuts_press_buttons_that_exist_and_differ():
-    script, html = (STATIC / "shortcuts.js").read_text(), (STATIC / "index.html").read_text()
+    script, html = (STATIC / "shortcuts.js").read_text(encoding="utf-8"), (STATIC / "index.html").read_text(encoding="utf-8")
     table = re.search(r"const SHORTCUTS = \{(.*?)\n\};", script, re.S)[1]
     rows = re.findall(r'^  (\w+): \["([^"]+)", "([^"]+)", (.*)\],$', table, re.M)
     assert len(rows) == len(table.strip().splitlines())
@@ -79,6 +79,6 @@ def test_shortcuts_press_buttons_that_exist_and_differ():
 
 
 def test_buttons_without_words_are_named():
-    html = (STATIC / "index.html").read_text()
+    html = (STATIC / "index.html").read_text(encoding="utf-8")
     only = re.findall(r'<button [^>]*class="[^"]*\bonly\b[^>]*>', html)
     assert len(only) >= 8 and all("aria-label=" in b and "title=" in b for b in only)

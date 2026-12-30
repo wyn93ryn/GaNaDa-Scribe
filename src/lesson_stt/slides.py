@@ -8,6 +8,7 @@ import numpy as np
 
 from . import youtube
 from .store import Line, Store
+from .system import HIDDEN
 from .types import LessonError
 
 EVERY = 180           # seconds between two looks at the screen
@@ -32,7 +33,7 @@ def grab(url: str, at: float, check: Callable[[], None]) -> np.ndarray | None:
         ["ffmpeg", "-v", "error", "-rw_timeout", "20000000", "-ss", f"{at:.1f}", "-i", url, "-frames:v", "1", "-vf",
          f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,pad={WIDTH}:{HEIGHT}",
          "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
-        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, **HIDDEN)
     try:
         for _ in range(300):
             check()

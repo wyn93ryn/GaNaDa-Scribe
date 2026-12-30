@@ -19,7 +19,7 @@ def test_which_words_are_coloured():
         ("C++, f(x)", "C++로 f(x)를", ["C++", "f(x)"]),
         (" , ,\n", "아무것도 없음", None),
     ]
-    program = SCRIPT.read_text() + """
+    program = SCRIPT.read_text(encoding="utf-8") + """
 console.log(JSON.stringify(JSON.parse(process.argv[1]).map(([words, text]) => { const p = keywordPattern(words); return p && text.match(p); })))"""
-    out = subprocess.run(["node", "-e", program, json.dumps([c[:2] for c in cases])], capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(["node", "-e", program, json.dumps([c[:2] for c in cases])], capture_output=True, encoding="utf-8", check=True).stdout
     assert json.loads(out) == [c[2] for c in cases]

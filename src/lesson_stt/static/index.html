@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Korean Lesson STT</title>
+<title>GaNaDa-Scribe</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js"></script>
@@ -34,6 +34,7 @@
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol>
   <symbol id="i-find" viewBox="0 0 24 24"><path d="M4 5h16M4 10h6M4 15h5M4 20h6"/><circle cx="15.5" cy="14" r="4"/><path d="M18.5 17l3 3"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.2"/></symbol>
   <symbol id="i-newfolder" viewBox="0 0 24 24"><path d="M3 6.5h6.5l2 2.5H21V19H3zM12 11.5v5M9.5 14h5"/></symbol>
   <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></symbol>
   <symbol id="i-outline" viewBox="0 0 24 24"><path d="M4 6h2M4 12h2M4 18h2M10 6h10M10 12h10M10 18h7"/></symbol>
@@ -49,7 +50,7 @@
 </svg>
 <header>
   <button id="sidebar" title="Show or hide the lesson list" class="only" aria-label="Lesson list" aria-controls="lessons"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></button>
-  <h1><button id="home-button" title="Home: an overview of your lessons, folders and notes"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Korean Lesson STT</span></button></h1>
+  <h1><button id="home-button" title="Home: an overview of your lessons, folders and notes"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>GaNaDa-Scribe</span></button></h1>
   <form id="add">
     <label id="url-box" class="field" title="Paste a YouTube video or playlist link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><input id="url" type="text" aria-label="YouTube video or playlist link" placeholder="Paste a YouTube link" autocomplete="off" required></label>
     <button class="primary" title="Add this video, or every lesson of this playlist"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Add</span></button>
@@ -57,6 +58,7 @@
   </form>
   <label id="search-box" class="field" title="Search all lessons"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" aria-label="Search all lessons"></label>
   <button id="open-settings" class="only" title="Settings" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button>
+  <button id="open-about" class="only" title="About this app" aria-label="About this app"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
 </header>
 <p id="alert" role="alert" hidden></p>
 <div id="body">
@@ -252,6 +254,18 @@
   <button id="pick-recognize" title="Recognize these one after another, from the top down"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>Recognize…</span></button>
   <button id="pick-clear">Clear selection</button>
 </div>
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog" class="form">
+    <h2 id="about-title">GaNaDa-Scribe</h2>
+    <dl>
+      <dt>Version</dt><dd id="about-version"></dd>
+      <dt>Maker</dt><dd><a href="https://github.com/wyn93ryn" target="_blank" rel="noreferrer">@wyn93ryn</a></dd>
+      <dt>Repository</dt><dd><a href="https://github.com/wyn93ryn/GaNaDa-Scribe" target="_blank" rel="noreferrer">https://github.com/wyn93ryn/GaNaDa-Scribe</a></dd>
+    </dl>
+    <img src="repo-qr.svg" width="185" height="185" alt="QR code with the address of the repository">
+    <div class="actions"><button class="primary" autofocus>Close</button></div>
+  </form>
+</dialog>
 <dialog id="polish-dialog" aria-labelledby="polish-title">
   <form id="polish-form" method="dialog" class="form">
     <h2 id="polish-title">Make a readable version</h2>

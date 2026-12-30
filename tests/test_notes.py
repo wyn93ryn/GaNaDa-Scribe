@@ -27,7 +27,7 @@ def file(tmp_path):
 
 
 def files(tmp_path):
-    return sorted(str(p.relative_to(tmp_path / "n")) for p in (tmp_path / "n").rglob("*") if p.is_file())
+    return sorted(p.relative_to(tmp_path / "n").as_posix() for p in (tmp_path / "n").rglob("*") if p.is_file())
 
 
 def correct(store, text):
@@ -36,10 +36,10 @@ def correct(store, text):
 
 def test_lessons_with_text_are_written_and_updated(store, notes, file, tmp_path):
     notes.update()
-    assert files(tmp_path) == ["AI 과정/1강.md"] and "안녕하세요." in file.read_text()
+    assert files(tmp_path) == ["AI 과정/1강.md"] and "안녕하세요." in file.read_text(encoding="utf-8")
     correct(store, "반갑습니다.")
     notes.update()
-    assert "반갑습니다." in file.read_text() and files(tmp_path) == ["AI 과정/1강.md"]
+    assert "반갑습니다." in file.read_text(encoding="utf-8") and files(tmp_path) == ["AI 과정/1강.md"]
 
 
 def test_unchanged_lessons_are_not_written_again(store, notes, file):
@@ -52,21 +52,21 @@ def test_unchanged_lessons_are_not_written_again(store, notes, file):
 
 def test_a_file_changed_by_the_user_is_kept(store, notes, file):
     notes.update()
-    file.write_text("내 메모")
+    file.write_text("내 메모", encoding="utf-8")
     correct(store, "반갑습니다.")
     notes.update()
-    assert file.read_text() == "내 메모" and notes.kept == ["1강"]
+    assert file.read_text(encoding="utf-8") == "내 메모" and notes.kept == ["1강"]
     file.rename(file.with_name("mine.md"))
     store.seen(W)
     notes.update()
-    assert "반갑습니다." in file.read_text() and notes.kept == []
+    assert "반갑습니다." in file.read_text(encoding="utf-8") and notes.kept == []
 
 
 def test_a_file_that_was_there_first_is_kept(notes, file):
     file.parent.mkdir(parents=True)
-    file.write_text("다른 파일")
+    file.write_text("다른 파일", encoding="utf-8")
     notes.update()
-    assert file.read_text() == "다른 파일" and notes.kept == ["1강"]
+    assert file.read_text(encoding="utf-8") == "다른 파일" and notes.kept == ["1강"]
 
 
 def test_a_renamed_lesson_moves_its_file(store, notes, file, tmp_path):
@@ -74,7 +74,7 @@ def test_a_renamed_lesson_moves_its_file(store, notes, file, tmp_path):
     store._write("UPDATE lessons SET title = '첫 강의' WHERE video_id = ?", (V,))
     notes.update()
     assert files(tmp_path) == ["AI 과정/첫 강의.md"]
-    (file.parent / "첫 강의.md").write_text("내 메모")
+    (file.parent / "첫 강의.md").write_text("내 메모", encoding="utf-8")
     store._write("UPDATE lessons SET title = '1강' WHERE video_id = ?", (V,))
     notes.update()
     assert files(tmp_path) == ["AI 과정/첫 강의.md"] and notes.kept == ["1강"]
@@ -107,14 +107,14 @@ def test_off_and_unusable_folders(store, notes, tmp_path):
     notes.choose(False, "")
     notes.update()
     assert not (tmp_path / "n").exists()
-    (tmp_path / "file").write_text("")
+    (tmp_path / "file").write_text("", encoding="utf-8")
     for bad in ("notes", str(tmp_path / "file")):
         with pytest.raises(LessonError):
             notes.choose(True, bad)
 
 
 def test_a_failed_save_is_reported_and_tried_again(store, notes, file, tmp_path):
-    (tmp_path / "n").write_text("")
+    (tmp_path / "n").write_text("", encoding="utf-8")
     notes.update()
     assert notes.error
     (tmp_path / "n").unlink()
@@ -126,7 +126,7 @@ def test_the_last_changes_are_written_when_the_app_quits(store, notes, file):
     notes.start()
     correct(store, "반갑습니다.")
     notes.stop()
-    assert "반갑습니다." in file.read_text()
+    assert "반갑습니다." in file.read_text(encoding="utf-8")
 
 
 def test_files_stay_in_playlist_folders_unless_asked(store, notes, tmp_path):
@@ -161,11 +161,11 @@ def test_files_follow_the_folders(store, notes, tmp_path):
 def test_an_edited_file_and_other_files_stay_when_a_folder_moves(store, notes, file, tmp_path):
     notes.choose(True, str(tmp_path / "n"), True)
     notes.update()
-    (file.parent / "mine.txt").write_text("내 것")
+    (file.parent / "mine.txt").write_text("내 것", encoding="utf-8")
     store.set_folder("PL1", store.add_folder("A", None))
     notes.update()
     assert files(tmp_path) == ["A/AI 과정/1강.md", "AI 과정/mine.txt"]
-    (tmp_path / "n/A/AI 과정/1강.md").write_text("내 메모")
+    (tmp_path / "n/A/AI 과정/1강.md").write_text("내 메모", encoding="utf-8")
     store.set_folder("PL1", None)
     notes.update()
     assert files(tmp_path) == ["A/AI 과정/1강.md", "AI 과정/mine.txt"] and notes.kept == ["1강"]

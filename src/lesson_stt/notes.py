@@ -9,9 +9,10 @@ from pathlib import Path
 
 from .export import md_name, to_md
 from .store import Lesson, Store
+from .system import WINDOWS, documents
 from .types import LessonError
 
-FOLDER = Path.home() / "Documents" / "Korean Lessons"
+FOLDER = documents() / "Korean Lessons"
 
 
 def _hash(text: str) -> str:
@@ -56,7 +57,7 @@ class Notes:
         path = Path(folder.strip() or self._default).expanduser()
         if on:
             if not path.is_absolute():
-                raise LessonError("folder", "Enter the whole path of the folder, beginning with / or ~.")
+                raise LessonError("folder", "Enter the whole path of the folder, beginning with " + (r"a drive, such as C:\, or ~." if WINDOWS else "/ or ~."))
             try:
                 path.mkdir(parents=True, exist_ok=True)
             except OSError as e:

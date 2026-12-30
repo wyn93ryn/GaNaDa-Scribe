@@ -1,0 +1,66 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tests and tools
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Lessons: transcripts, recordings and notes are private, and belong to their lecturers
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.webm
+*.opus
+*.part
+*.ytdl
+*.srt
+*.vtt
+/audio/
+/data/
+Korean Lessons/
+
+# Speech models
+*.onnx
+*.bin
+*.safetensors
+/models/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+cookies*.txt
+credentials*.json
+.netrc
+
+# Logs and backups
+*.log
+*.bak
+*.orig
+*~
+
+# Editors, assistants and the system
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json
+CLAUDE.local.md
+.superpowers/
+.DS_Store
+Thumbs.db
